@@ -1,0 +1,33 @@
+
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      line-height: 1.7;
+      background: #f8f9fa;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: #00bcd4;
+      width: 0%;
+      z-index: 100;
+      transition: width 0.2s ease-out;
+    }
+    .content {
+      padding: 50px;
+      max-width: 750px;
+      margin: auto;
+    }
+    h2 {
+      margin-top: 40px;
+      color: #333;
+    }
+    code {
+      background: #eee;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Throttle Explained with Scroll</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="content">
+    <h1>JavaScript Throttling Explained</h1>
+
+    <h2>What is Throttling?</h2>
+    <p>
+      Throttling is a technique used in JavaScript to limit the number of times a function is executed over time. 
+      For example, if a function is triggered continuously during events like <code>scroll</code> or <code>resize</code>, 
+      throttling ensures that it only runs once in every specified time interval (e.g., every 100ms), 
+      regardless of how many times the event occurs.
+    </p>
+
+    <h2>Why Do We Need Throttling?</h2>
+    <p>
+      Some browser events can fire many times per second. 
+      For example, during scrolling, the <code>scroll</code> event may fire 50 to 100 times per second.
+      If we update the UI or perform calculations in each of those events, it may lead to performance issues or browser lag.
+      Throttling reduces the frequency of function execution to improve performance.
+    </p>
+
+    <h2>How Does It Work?</h2>
+    <p>
+      A throttled function remembers the last time it was executed. If another event is triggered within the delay period, it is ignored.
+      Once the delay passes, the function is allowed to execute again.
+    </p>
+
+    <h2>Throttle vs Debounce</h2>
+    <p>
+      While both throttle and debounce are used to limit function calls, their behavior is different:
+    </p>
+    <ul>
+      <li><strong>Throttle:</strong> Executes function at regular intervals during events.</li>
+      <li><strong>Debounce:</strong> Executes function only after the event has stopped firing for a given delay.</li>
+    </ul>
+
+    <h2>Real-Life Use Cases of Throttling</h2>
+    <ul>
+      <li>Window <code>scroll</code> progress bars (like this page).</li>
+      <li>Tracking mouse position.</li>
+      <li>Limiting API calls while dragging or resizing.</li>
+    </ul>
+
+    <h2>Throttle Function Example</h2>
+    <pre><code>
+function throttle(func, delay) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last >= delay) {
+      last = now;
+      func.apply(this, args);
+    }
+  };
+}
+    </code></pre>
+
+    <h2>Conclusion</h2>
+    <p>
+      Throttling is an essential technique for optimizing performance during high-frequency event triggers.
+      It ensures better user experience by avoiding unnecessary UI updates or heavy computations.
+    </p>
+
+    <p style="margin-bottom: 1000px;">You’ve reached the end. This page demonstrates throttling on scroll in real-time. 🧠</p>
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
